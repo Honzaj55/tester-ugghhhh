@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Similarity Tester</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>color tester</h1>
+        
+        <div class="color-displays">
+            <div class="color-box">
+                <div class="color-window" id="colorWindow1">
+                    <div class="color-display" id="colorDisplay1"></div>
+                    <input type="color" id="colorPicker1" value="#FF0000">
+                </div>
+                <div class="hex-code" id="hexCode1">#FF0000</div>
+            </div>
+
+             <button class="separator" id="randomizeBtn">:)</button>
+
+            <div class="color-box">
+                <div class="color-window" id="colorWindow2">
+                    <div class="color-display" id="colorDisplay2"></div>
+                    <input type="color" id="colorPicker2" value="#0000FF">
+                </div>
+                <div class="hex-code" id="hexCode2">#0000FF</div>
+            </div>
+        </div>
+
+        <div class="similarity-section">
+            <div class="similarity-display" id="similarityPercent">0%</div>
+            <div class="delta-e">ΔE: <span id="deltaE">0</span></div>
+        </div>
+
+        <div class="settings">
+            <h2>Settings</h2>
+            
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span>Max ΔE for 0% similarity</span>
+                    <span class="slider-value" id="maxDeltaValue">100</span>
+                </div>
+                <input type="range" id="maxDelta" min="10" max="200" value="100" step="1">
+                <div class="threshold-info">Actuall difference between colors, red/blue would be 0%  if set on the lowest. the higher it is the more forgiving it is</div>
+            </div>
+
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span>Min ΔE for 100% similarity</span>
+                    <span class="slider-value" id="minDeltaValue">0</span>
+                </div>
+                <input type="range" id="minDelta" min="0" max="10" value="0" step="0.1">
+                <div class="threshold-info">How close it is to the perfect match, 0 would be you need the same hexcode for 100% and the higher it goes the easier it is to get</div>
+            </div>
+
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span>Similarity Curve (exponential)</span>
+                    <span class="slider-value" id="curveValue">1.0</span>
+                </div>
+                <input type="range" id="curve" min="0.5" max="3" value="1" step="0.1">
+                <div class="threshold-info">how low the score goes, based on previous settings. like if you are exactly 50% between being on the perfect guess and totally wrong 0.5 would be 30%, 1 : 50% ,2 : 71% </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
