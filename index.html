@@ -44,7 +44,7 @@
                     <span class="slider-value" id="maxDeltaValue">100</span>
                 </div>
                 <input type="range" id="maxDelta" min="10" max="200" value="100" step="1">
-                <div class="threshold-info">Actuall difference between colors, red/blue would be 0%  if set on the lowest. the higher it is the more forgiving it is</div>
+                <div class="threshold-info">Actuall difference between colors/ base grading, red/blue would be 0%  if set on the lowest. the higher it is the more forgiving it is</div>
             </div>
 
             <div class="slider-group">
@@ -53,7 +53,7 @@
                     <span class="slider-value" id="minDeltaValue">0</span>
                 </div>
                 <input type="range" id="minDelta" min="0" max="10" value="0" step="0.1">
-                <div class="threshold-info">How close it is to the perfect match, 0 would be you need the same hexcode for 100% and the higher it goes the easier it is to get</div>
+                <div class="threshold-info">basically settings for how much 100% is or How close it is to the perfect match, 0 would be you need the same hexcode for 100% and the higher it goes the easier it is to get perfect score even if the color is off</div>
             </div>
 
             <div class="slider-group">
@@ -62,11 +62,12 @@
                     <span class="slider-value" id="curveValue">1.0</span>
                 </div>
                 <input type="range" id="curve" min="0.5" max="3" value="1" step="0.1">
-                <div class="threshold-info">how low the score goes, based on previous settings. like if you are exactly 50% between being on the perfect guess and totally wrong 0.5 would be 30%, 1 : 50% ,2 : 71% </div>
+                <div class="threshold-info">basically the final % update, it works everywhere betweeen 0% and 100%. and  the lower it is the more strick it is like if the score based on previous was 50% setting it 0.5 would be 30%, 1 : 50% ,2 : 71% </div>
             </div>
         </div>
     </div>
 
     <script src="script.js"></script>
 </body>
+
 </html>
